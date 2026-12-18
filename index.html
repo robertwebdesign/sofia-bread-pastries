@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Bread and Pastries – Pavia, Iloilo | Donuts, Pandesal & Bacolod Breads</title>
+<meta name="description" content="Sofia Bread and Pastries at GT Town Center Pavia, Iloilo. Bacolod's favourite bakery: affordable donuts, hot pandesal, cheese bread and pan de coco. Open until midnight. Call (033) 320 1137.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E5A96;
+    --blue-d:#164577;
+    --sky:#E7F1FB;
+    --pink:#F07FAA;
+    --pink-l:#FCE3EE;
+    --sun:#FFC94A;
+    --dough:#F1C27D;
+    --ink:#1C2B3A;
+    --muted:#5E6E7E;
+    --white:#FFFDF9;
+    --line:#DCE6F1;
+    --display:"Fredoka", system-ui, sans-serif;
+    --sans:"Karla", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+  h2{font-size:clamp(38px,5vw,60px);margin:10px 0 16px}
+  .pre{font-family:var(--display);font-weight:600;color:var(--pink);font-size:18px}
+  .lead{color:var(--muted);font-size:18.5px;max-width:560px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:17px;transition:.2s}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-d);transform:translateY(-2px)}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-pink:hover{background:#E1679A;transform:translateY(-2px)}
+  .btn-white{background:#fff;color:var(--blue);border:2px solid var(--line)}
+  .btn-white:hover{border-color:var(--blue)}
+
+  nav{position:sticky;top:0;z-index:30;background:rgba(255,253,249,.92);backdrop-filter:blur(10px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .d{width:46px;height:46px;border-radius:50%;background:var(--pink);position:relative;box-shadow:inset 0 -5px 0 #D9628F}
+  .logo .d::after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--white)}
+  .logo b{font-family:var(--display);font-size:26px;color:var(--blue);line-height:1}
+  .logo small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+  .nav-links{display:flex;gap:30px;font-weight:700;font-size:16px}
+  .nav-links a:hover{color:var(--pink)}
+  nav .btn{padding:11px 22px;font-size:15px}
+
+  /* hero */
+  .hero{background:var(--sky);border-radius:0 0 60px 60px;padding:60px 0 90px;overflow:hidden;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--blue)}
+  .hero h1{font-size:clamp(52px,7vw,94px);color:var(--blue);margin:20px 0 22px}
+  .hero h1 span{color:var(--pink)}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .mini{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+  .mini div{font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+  .mini i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px}
+
+  .donuts{position:relative;height:440px}
+  .donut{position:absolute;border-radius:50%;background:var(--dough);box-shadow:0 26px 30px -18px rgba(30,60,100,.45)}
+  .donut .glaze{position:absolute;inset:6%;border-radius:50%}
+  .donut .hole{position:absolute;inset:36%;border-radius:50%;background:var(--sky);box-shadow:inset 0 4px 8px rgba(0,0,0,.12)}
+  .sprinkles{position:absolute;inset:6%;border-radius:50%;background-image:
+    radial-gradient(circle,var(--sun) 2.2px,transparent 2.6px),
+    radial-gradient(circle,#fff 2px,transparent 2.4px),
+    radial-gradient(circle,var(--blue) 2px,transparent 2.4px);
+    background-size:34px 30px,28px 36px,40px 26px;background-position:0 0,12px 8px,6px 18px;opacity:.95;
+    -webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
+  .d1{width:290px;height:290px;left:12%;top:0}
+  .d1 .glaze{background:var(--pink)}
+  .d2{width:210px;height:210px;right:2%;top:170px}
+  .d2 .glaze{background:#6B3F27}
+  .d3{width:160px;height:160px;left:0;top:270px}
+  .d3 .glaze{background:#FFF3DF}
+  .price{position:absolute;right:8%;top:20px;background:var(--sun);border-radius:50%;width:124px;height:124px;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);transform:rotate(-10deg);line-height:1.1}
+  .price b{display:block;font-size:30px}
+
+  /* best sellers */
+  section{padding:110px 0}
+  .head{text-align:center;margin-bottom:56px}
+  .head .lead{margin:0 auto}
+  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .item{background:#fff;border:2px solid var(--line);border-radius:30px;padding:34px 28px 30px;text-align:center;transition:.25s}
+  .item:hover{border-color:var(--pink);transform:translateY(-6px)}
+  .item .pic{width:120px;height:120px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center}
+  .item .pic svg{width:82px}
+  .item h3{font-size:27px;color:var(--blue);margin-bottom:6px}
+  .item p{color:var(--muted);font-size:16px}
+  .item .lbl{display:inline-block;margin-top:14px;background:var(--pink-l);color:#C5457A;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px}
+  .p1{background:var(--pink-l)}.p2{background:#FFF1D1}.p3{background:var(--sky)}.p4{background:#FFF1D1}.p5{background:var(--pink-l)}.p6{background:var(--sky)}
+
+  /* bacolod story */
+  .story{background:var(--blue);color:#DCE8F5;border-radius:60px;margin:0 16px}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .story h2{color:#fff}
+  .story .pre{color:var(--sun)}
+  .story p{font-size:18px;margin-bottom:16px}
+  .route{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);border-radius:30px;padding:40px 34px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .city{text-align:center}
+  .city .dot{width:70px;height:70px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin:0 auto 12px;font-size:30px}
+  .city.b .dot{background:var(--pink)}
+  .city b{font-family:var(--display);font-size:22px;color:#fff;display:block}
+  .city small{color:#B8CCE2}
+  .boat{flex:1;text-align:center;font-size:34px;position:relative}
+  .boat::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dotted rgba(255,255,255,.45)}
+  .boat span{position:relative;background:var(--blue);padding:0 10px}
+
+  /* night owl */
+  .night{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .n{border-radius:30px;padding:36px 30px}
+  .n:nth-child(1){background:var(--sky)}
+  .n:nth-child(2){background:#FFF1D1}
+  .n:nth-child(3){background:var(--pink-l)}
+  .n .big{font-family:var(--display);font-weight:700;font-size:46px;color:var(--blue);line-height:1}
+  .n h3{font-size:24px;margin:12px 0 6px}
+  .n p{color:var(--muted);font-size:16px}
+
+  /* reviews */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .r{background:#fff;border:2px solid var(--line);border-radius:28px;padding:32px 28px}
+  .r .st{color:var(--sun);font-size:20px;letter-spacing:2px}
+  .r p{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.35;margin:12px 0 18px;color:var(--ink)}
+  .r cite{font-style:normal;color:var(--muted);font-size:15px;font-weight:700}
+
+  /* visit */
+  .visit{background:var(--sky);border-radius:60px 60px 0 0}
+  .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .hours{background:#fff;border-radius:30px;padding:38px}
+  .hours table{width:100%;border-collapse:collapse;margin:14px 0 6px}
+  .hours td{padding:12px 0;border-bottom:2px dotted var(--line);font-size:17px}
+  .hours td:last-child{text-align:right;font-weight:700;color:var(--blue)}
+  .hours tr:last-child td{border:0}
+  .inf{display:grid;gap:16px;margin-top:22px}
+  .inf div{display:flex;gap:14px;align-items:flex-start}
+  .inf i{font-style:normal;width:44px;height:44px;flex:none;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:20px}
+  .inf b{display:block;font-family:var(--display);font-size:15px;color:var(--pink)}
+  .map{border-radius:30px;overflow:hidden;min-height:480px;background:#fff;border:4px solid #fff}
+  .map iframe{width:100%;height:100%;min-height:480px;border:0}
+
+  footer{background:var(--blue-d);color:#A9C0D8;padding:34px 0;font-size:15px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  footer .logo b{color:#fff}
+  footer .logo small{color:#A9C0D8}
+  footer .logo .d::after{background:var(--blue-d)}
+
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .hero-grid,.story-grid,.v-grid{grid-template-columns:1fr}
+    .donuts{height:380px;max-width:460px;margin:0 auto;width:100%}
+    .menu,.night,.revs{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:80px 0}
+    .hero{border-radius:0 0 40px 40px;padding:40px 0 70px}
+    .donuts{height:320px}
+    .d1{width:210px;height:210px}.d2{width:150px;height:150px;top:150px}.d3{width:120px;height:120px;top:210px}
+    .price{width:96px;height:96px;font-size:13px;right:0}.price b{font-size:24px}
+    .menu,.night,.revs{grid-template-columns:1fr}
+    .story{border-radius:40px;margin:0 8px}
+    .route{padding:28px 18px}
+    .city .dot{width:56px;height:56px;font-size:24px}
+    .city b{font-size:18px}
+    nav .btn{display:none}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:14px;z-index:50}
+    .mbar .btn{justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+    footer{padding-bottom:100px}
+  }
+  .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.22em;flex:none}.mini i{color:var(--pink)}.inf i{color:var(--blue)}.city .dot{color:var(--blue-d)}.city.b .dot{color:#fff}.city .dot .ico{width:1.05em;height:1.05em}
+
+  /* MOBILE MENU */
+  .nav-toggle{display:none;position:relative;width:44px;height:44px;flex:none;margin-left:12px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+  .nav-toggle span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  .nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+  nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  nav.open .nav-toggle span:nth-child(2){opacity:0}
+  nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-links .nav-cta{display:none}
+  @media (max-width:960px){
+    .nav-toggle{display:block}
+    .nav-in>:nth-last-child(2):not(.nav-links){margin-left:auto}
+    nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;z-index:60;background:var(--white);padding:6px 24px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 22px 36px -22px rgba(0,0,0,.4)}
+    nav.open .nav-links>a:not(.nav-cta){padding:14px 0;border-bottom:1px solid var(--line)}
+    nav.open .nav-links>a::after{display:none}
+  }
+  @media (max-width:600px){
+    nav.open .nav-links .nav-cta{display:flex;justify-content:center;margin-top:18px}
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#1f2328;color:#f3f4f6;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:100">Preview website prepared for <strong>Sofia Bread and Pastries</strong> &middot; not yet the official site</div>
+
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="d"></span><span><b>Sofia</b><small>Bread & Pastries · Pavia</small></span></a>
+    <div class="nav-links" id="site-menu">
+      <a href="#menu">Best Sellers</a>
+      <a href="#story">From Bacolod</a>
+      <a href="#hours">Hours</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-pink nav-cta" href="tel:+63333201137">Call Us</a>
+    </div>
+    <a class="btn btn-pink" href="tel:+63333201137">Call Us</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> GT Town Center, Pavia</span>
+      <h1>Bacolod's favourite <span>donuts</span> are in Pavia!</h1>
+      <p class="lead">Freshly baked breads, hot pandesal and soft, sweet donuts at prices that make you smile. Open late, so you can stop by for a treat until midnight.</p>
+      <div class="ctas" style="margin-top:32px">
+        <a class="btn btn-blue" href="tel:+63333201137">Call (033) 320 1137</a>
+        <a class="btn btn-white" href="#menu">See Best Sellers</a>
+      </div>
+      <div class="mini">
+        <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M8 6.5l1 .8M15.5 6.8l-.8 1M17.5 13.2l-1 .3M7 15.5l1-.6M12.5 17.8v-1"/></svg></i>Best-value donuts</div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></i>Hot pandesal</div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></i>Open till 12 MN</div>
+      </div>
+    </div>
+    <div class="donuts" aria-hidden="true">
+      <div class="donut d1"><div class="glaze"></div><div class="sprinkles"></div><div class="hole"></div></div>
+      <div class="donut d2"><div class="glaze"></div><div class="hole"></div></div>
+      <div class="donut d3"><div class="glaze"></div><div class="hole"></div></div>
+      <div class="price"><div><b>Sulit!</b>affordable<br>& fresh</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div class="pre">Our best sellers</div>
+      <h2>Fresh from Sofia's oven</h2>
+      <p class="lead">Classic Bacolod-style breads and pastries, baked fresh every day in Pavia.</p>
+    </div>
+    <div class="menu">
+      <div class="item">
+        <div class="pic p1"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#F1C27D"/><circle cx="40" cy="40" r="30" fill="#F07FAA"/><circle cx="40" cy="40" r="11" fill="#FCE3EE"/><g fill="#FFC94A"><rect x="22" y="24" width="7" height="3" rx="1.5" transform="rotate(30 25 25)"/><rect x="50" y="22" width="7" height="3" rx="1.5" transform="rotate(-20 53 23)"/><rect x="56" y="46" width="7" height="3" rx="1.5"/><rect x="20" y="50" width="7" height="3" rx="1.5" transform="rotate(60 23 51)"/></g></svg></div>
+        <h3>Donuts</h3><p>Soft, fluffy and glazed. Reviewers call them the best and cheapest in town.</p><span class="lbl">Customer favourite</span>
+      </div>
+      <div class="item">
+        <div class="pic p2"><svg viewBox="0 0 80 80"><ellipse cx="28" cy="44" rx="18" ry="14" fill="#D9984B"/><ellipse cx="52" cy="44" rx="18" ry="14" fill="#E6AE62"/><g fill="#F7E3C0"><circle cx="24" cy="40" r="1.8"/><circle cx="32" cy="45" r="1.8"/><circle cx="50" cy="39" r="1.8"/><circle cx="58" cy="46" r="1.8"/></g></svg></div>
+        <h3>Pandesal</h3><p>Fresh and hot. Perfect with your morning coffee or evening merienda.</p><span class="lbl">Always fresh</span>
+      </div>
+      <div class="item">
+        <div class="pic p3"><svg viewBox="0 0 80 80"><ellipse cx="40" cy="46" rx="30" ry="18" fill="#F1C27D"/><ellipse cx="40" cy="42" rx="26" ry="12" fill="#FBE3A8"/><g fill="#FFC94A"><rect x="26" y="36" width="8" height="6" rx="1"/><rect x="40" y="34" width="8" height="6" rx="1"/><rect x="34" y="42" width="8" height="5" rx="1"/></g></svg></div>
+        <h3>Cheese Bread</h3><p>A Bacolod classic: soft, buttery and sprinkled with sugar.</p><span class="lbl">Bacolod best-seller</span>
+      </div>
+      <div class="item">
+        <div class="pic p4"><svg viewBox="0 0 80 80"><rect x="12" y="26" width="56" height="30" rx="10" fill="#E6AE62"/><path d="M24 26v30M40 26v30M56 26v30" stroke="#C98A3C" stroke-width="2.5"/><g fill="#FFF"><circle cx="18" cy="40" r="1.6"/><circle cx="32" cy="36" r="1.6"/><circle cx="48" cy="44" r="1.6"/><circle cx="62" cy="38" r="1.6"/></g></svg></div>
+        <h3>Pan de Coco</h3><p>Soft bun filled with sweet, chewy coconut.</p><span class="lbl">Bacolod best-seller</span>
+      </div>
+      <div class="item">
+        <div class="pic p5"><svg viewBox="0 0 80 80"><rect x="10" y="30" width="60" height="22" rx="11" fill="#D9984B"/><rect x="13" y="32" width="54" height="16" rx="8" fill="#E9B26B"/><path d="M20 40h40" stroke="#F8E2B9" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <h3>Spanish Roll</h3><p>Rolled, buttery and filled with sweet, crumbly goodness.</p><span class="lbl">Bacolod best-seller</span>
+      </div>
+      <div class="item">
+        <div class="pic p6"><svg viewBox="0 0 80 80"><rect x="16" y="34" width="48" height="26" rx="4" fill="#F9D7E5"/><rect x="16" y="28" width="48" height="10" rx="4" fill="#F07FAA"/><rect x="38" y="16" width="3" height="12" fill="#1E5A96"/><path d="M39.5 12 q3 3 0 5 q-3 -2 0 -5z" fill="#FFC94A"/></svg></div>
+        <h3>Cakes & Pastries</h3><p>Sweet treats for birthdays, celebrations or just because.</p><span class="lbl">Ask in store</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <div class="pre">Our roots</div>
+      <h2>A taste of Bacolod, baked in Pavia</h2>
+      <p>Sofia Bread and Pastries has been serving quality breads and pastries across Western Visayas, especially in Bacolod, the City of Smiles.</p>
+      <p>Now Ilonggos in Pavia can enjoy the same affordable, freshly baked favourites without crossing the strait.</p>
+    </div>
+    <div class="route" aria-hidden="true">
+      <div class="city"><div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V21h14v-8.5"/><path d="M10 21v-5h4v5"/></svg></div><b>Bacolod</b><small>Where it started</small></div>
+      <div class="boat"><span style="font-family:var(--display);font-weight:700;color:var(--sun)">➜</span></div>
+      <div class="city b"><div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M8 6.5l1 .8M15.5 6.8l-.8 1M17.5 13.2l-1 .3M7 15.5l1-.6M12.5 17.8v-1"/></svg></div><b>Pavia</b><small>GT Town Center</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="head">
+      <div class="pre">Here for you all day (and night!)</div>
+      <h2>Bread o'clock is any time</h2>
+    </div>
+    <div class="night">
+      <div class="n"><div class="big">9 AM</div><h3>Doors open</h3><p>Fresh batches ready for your morning and office snacks.</p></div>
+      <div class="n"><div class="big">3 PM</div><h3>Merienda break</h3><p>Donuts and pandesal for the whole family or the barkada.</p></div>
+      <div class="n"><div class="big">12 MN</div><h3>Late-night cravings</h3><p>Open until midnight, Monday to Saturday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="pre">What customers say</div>
+      <h2>Loved by Pavia locals</h2>
+    </div>
+    <div class="revs">
+      <div class="r"><div class="st">★★★★★</div><p>“All-time favourite! The best and cheapest donuts in town!”</p><cite>Janice O. · Google review</cite></div>
+      <div class="r"><div class="st">★★★★★</div><p>“5 stars since my first time walking into their store. Simple. Awesome!”</p><cite>Cyril Y. · Google review</cite></div>
+      <div class="r"><div class="st">★★★★★</div><p>“Love their donuts.”</p><cite>Locke · Google review</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap v-grid">
+    <div>
+      <div class="pre">Come visit</div>
+      <h2>See you at GT Town Center!</h2>
+      <div class="hours">
+        <b style="font-family:var(--display);font-size:22px;color:var(--blue)">Store hours</b>
+        <table>
+          <tr><td>Monday – Saturday</td><td>9:00 AM – 12:00 MN</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM – 8:00 PM</td></tr>
+        </table>
+        <div class="inf">
+          <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></i><span><b>Address</b>GT Town Center, Pavia, Iloilo</span></div>
+          <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span><b>Call us</b><a href="tel:+63333201137">(033) 320 1137</a></span></div>
+          <div><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></i><span><b>Parking</b>Free parking at GT Town Center</span></div>
+        </div>
+        <div class="ctas" style="margin-top:26px">
+          <a class="btn btn-blue" href="tel:+63333201137">Call Now</a>
+          <a class="btn btn-white" href="https://www.google.com/maps/place/Sofia+Bread+and+Pastries/data=!4m2!3m1!1s0x33aee57c1acefb1b:0x495d172a76ed1254" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Map to Sofia Bread and Pastries Pavia" src="https://www.google.com/maps?q=10.7532133,122.5378303&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="d"></span><span><b>Sofia</b><small>Bread & Pastries · Pavia, Iloilo</small></span></a>
+    <span>© 2026 Sofia Bread and Pastries – Pavia · <a href="https://www.facebook.com/profile.php?id=100054614357437" target="_blank" rel="noopener" style="text-decoration:underline">Facebook</a></span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-blue" href="tel:+63333201137">Call</a>
+  <a class="btn btn-pink" href="https://www.google.com/maps/place/Sofia+Bread+and+Pastries/data=!4m2!3m1!1s0x33aee57c1acefb1b:0x495d172a76ed1254" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<script>
+(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.nav-toggle');if(!b)return;
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+n.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+addEventListener('resize',()=>{if(innerWidth>960)set(false)});})();
+</script>
+</body>
+</html>
